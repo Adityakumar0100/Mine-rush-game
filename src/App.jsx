@@ -1,11 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import Box from "./components/Box";
-import {
-  createGame,
-  revealTile,
-  getMultiplier,
-} from "./gameEngine";
+import { createGame, revealTile, getMultiplier } from "./gameEngine";
 
 import bgImage from "./assets/bg.jpg";
 
@@ -23,6 +19,8 @@ function App() {
   const [finalAmount, setFinalAmount] = useState(0);
 
   const [leaderboard, setLeaderboard] = useState([]);
+
+  const hasAmount = initialAmount && initialAmount > 0;
 
   useEffect(() => {
     const data = JSON.parse(localStorage.getItem("leaderboard")) || [];
@@ -93,7 +91,7 @@ function App() {
 
   return (
     <div
-      className="w-screen min-h-screen flex flex-col items-center justify-start md:justify-center px-3 py-6 md:p-6 overflow-y-auto"
+      className="w-screen min-h-screen flex flex-col items-center justify-center px-3 py-6 md:p-6 overflow-y-auto"
       style={
         !gameStarted
           ? {
@@ -112,20 +110,24 @@ function App() {
         💣 MineRush
       </h1>
 
+      {/* START SCREEN */}
       {!gameStarted ? (
-        <div className="bg-white/90 backdrop-blur-md shadow-lg rounded-xl p-5 sm:p-6 w-full max-w-sm flex flex-col gap-4">
+        <div
+          className={`bg-white/90 backdrop-blur-md shadow-lg rounded-xl w-full max-w-sm flex flex-col gap-4 transition-all duration-300
+          ${hasAmount ? "p-7 scale-105" : "p-5 sm:p-6"}`}
+        >
           <input
             type="number"
             placeholder="Enter starting amount"
             value={initialAmount || ""}
             onChange={(e) => setInitialAmount(Number(e.target.value))}
-            className="border px-4 py-3 rounded text-sm sm:text-base"
+            className="border px-4 py-3 rounded-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
 
           <select
             value={bombCount}
             onChange={(e) => setBombCount(Number(e.target.value))}
-            className="border px-3 py-3 rounded text-sm sm:text-base"
+            className="border px-3 py-3 rounded-lg text-sm sm:text-base"
           >
             <option value={1}>Easy (1 bomb)</option>
             <option value={3}>Medium (3 bombs)</option>
@@ -142,7 +144,7 @@ function App() {
         </div>
       ) : (
         <>
-          {/* Amount */}
+          {/* Current Amount */}
           <div className="mb-4 text-lg sm:text-xl font-semibold text-gray-700 text-center">
             💰 Current:{" "}
             <span className="text-green-600 font-bold">
@@ -150,20 +152,24 @@ function App() {
             </span>
           </div>
 
-          {/* Grid */}
-          <div className="grid grid-cols-5 gap-2 sm:gap-3">
+          {/* GRID */}
+          <div className="grid grid-cols-5 gap-3 sm:gap-3 md:gap-4 w-full max-w-md sm:max-w-lg">
             {Array.from({ length: totalTiles }).map((_, index) => (
-              <Box
+              <div
                 key={index}
-                index={index}
-                game={game}
-                gameOver={gameOver}
-                onClick={handleTileClick}
-              />
+                className="w-full aspect-square min-h-[60px] sm:min-h-[70px] md:min-h-[80px]"
+              >
+                <Box
+                  index={index}
+                  game={game}
+                  gameOver={gameOver}
+                  onClick={handleTileClick}
+                />
+              </div>
             ))}
           </div>
 
-          {/* Cashout */}
+          {/* CASH OUT */}
           {!gameOver && (
             <button
               onClick={handleCashout}
@@ -173,7 +179,7 @@ function App() {
             </button>
           )}
 
-          {/* Game Over */}
+          {/* GAME OVER */}
           {gameOver && (
             <div className="mt-6 text-center">
               <h2 className="text-xl sm:text-2xl font-bold text-red-600">
@@ -192,7 +198,7 @@ function App() {
             </div>
           )}
 
-          {/* Leaderboard */}
+          {/* LEADERBOARD */}
           <div className="mt-8 w-full max-w-md">
             <h2 className="text-lg sm:text-xl font-bold mb-2 text-center">
               🏆 Leaderboard

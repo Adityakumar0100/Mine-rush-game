@@ -23,7 +23,6 @@ const Box = ({ index, game, gameOver, onClick }) => {
 
   const getContent = () => {
     if (!revealed && !gameOver) return "❓";
-    if (gameOver && !revealed) return isBomb ? "💣" : "💎";
     return isBomb ? "💣" : "💎";
   };
 
@@ -35,8 +34,7 @@ const Box = ({ index, game, gameOver, onClick }) => {
         aspect-square rounded-md select-none
         transition-all duration-200
 
-        text-lg sm:text-xl md:text-2xl lg:text-3xl
-
+        /* TILE BACKGROUND STATE */
         ${
           revealed || gameOver
             ? isBomb
@@ -51,6 +49,10 @@ const Box = ({ index, game, gameOver, onClick }) => {
       <span
         className={`
           transition-all duration-300 transform
+
+          /* 🔥 ICON SIZE FIX (IMPORTANT PART) */
+          text-4xl sm:text-3xl md:text-2xl lg:text-3xl
+
           ${
             revealed || gameOver
               ? "opacity-100 scale-100"
