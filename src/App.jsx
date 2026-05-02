@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
-import Box from "./Components/Box";
+import Box from "./components/Box";
 import {
   createGame,
   revealTile,
