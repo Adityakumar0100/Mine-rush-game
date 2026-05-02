@@ -108,7 +108,7 @@ function App() {
       }
     >
       {/* Title */}
-      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6 text-center">
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-yellow-500 mb-6 text-center">
         💣 MineRush
       </h1>
 
